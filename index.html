@@ -1,0 +1,596 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<link rel="icon" href="data:,">
+<title>Qingmo Collection · 清墨泉藏 — Ancient Chinese Coins</title>
+<meta name="description" content="A private collection of ancient Chinese coins, from Qin Ban Liang to the 1914 Yuan Shikai dollar, with Qing charms and Japan's Wado Kaichin.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Jost:wght@300;400;500&family=Noto+Serif+SC:wght@400;600;900&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0b0a08; --bg2:#12100c; --panel:#161310; --ink:#ede4d3; --muted:#a79c86;
+    --faint:#6f675a; --bronze:#c39a5c; --bronze2:#e3c58c; --line:rgba(195,154,92,.28);
+    --line-soft:rgba(237,228,211,.10);
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--ink);
+    font-family:"Cormorant Garamond",Georgia,serif;font-size:19px;line-height:1.55;
+    padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+    -webkit-font-smoothing:antialiased;overflow-x:hidden}
+  ::selection{background:var(--bronze);color:#14100a}
+  img{display:block;max-width:100%}
+  a{color:inherit}
+  button{font:inherit;cursor:pointer;min-height:40px}
+  .label{font-family:Jost,sans-serif;font-size:11px;letter-spacing:.34em;text-transform:uppercase;color:var(--bronze)}
+  .wrap{max-width:1240px;margin:0 auto;padding:0 clamp(20px,5vw,64px)}
+
+  /* ---------- nav ---------- */
+  nav{position:absolute;top:0;left:0;right:0;z-index:20}
+  nav .wrap{display:flex;justify-content:flex-end;gap:clamp(18px,4vw,44px);padding-top:26px}
+  nav a{font-family:Jost,sans-serif;font-size:11px;letter-spacing:.3em;text-transform:uppercase;
+    color:var(--muted);text-decoration:none;padding:8px 2px;transition:color .3s}
+  nav a:hover{color:var(--bronze2)}
+
+  /* ---------- hero ---------- */
+  .hero{position:relative;min-height:100svh;display:flex;align-items:center;overflow:hidden;
+    background:
+      radial-gradient(900px 600px at 78% 42%,rgba(195,154,92,.13),transparent 62%),
+      radial-gradient(700px 500px at 12% 85%,rgba(64,84,66,.16),transparent 60%),
+      linear-gradient(180deg,#0d0c09 0%,var(--bg) 70%)}
+  .hero::after{content:"";position:absolute;inset:18px;border:1px solid var(--line-soft);pointer-events:none}
+  .hero-grid{position:relative;z-index:2;display:grid;grid-template-columns:1.15fr .85fr;gap:40px;
+    align-items:center;width:100%;padding-top:110px;padding-bottom:70px}
+  h1{font-family:Cinzel,serif;font-weight:500;font-size:clamp(42px,7.4vw,102px);line-height:1.04;
+    letter-spacing:.07em;margin:0;color:var(--ink)}
+  .brand-cn{font-family:"Noto Serif SC",serif;font-weight:600;font-size:clamp(30px,3.6vw,44px);
+    letter-spacing:.52em;color:var(--bronze2);margin:28px 0 0;text-indent:.06em;line-height:1.3}
+  .hero-rule{width:74px;height:1px;background:var(--bronze);margin:32px 0 24px}
+  .hero-sub{font-family:Jost,sans-serif;font-size:12px;letter-spacing:.38em;text-transform:uppercase;color:var(--muted);margin:0}
+  .hero-lede{font-size:clamp(20px,2.2vw,24px);color:#cfc4ab;max-width:30em;margin:26px 0 0;font-style:italic}
+  .hero-stats{display:flex;gap:clamp(26px,4vw,54px);margin-top:48px;flex-wrap:wrap}
+  .hero-stats div{border-top:1px solid var(--line);padding-top:14px;min-width:110px}
+  .hero-stats b{display:block;font-family:Cinzel,serif;font-weight:500;font-size:26px;color:var(--bronze2);letter-spacing:.06em}
+  .hero-stats span{font-family:Jost,sans-serif;font-size:10px;letter-spacing:.26em;text-transform:uppercase;color:var(--faint)}
+
+  .hero-coin{position:relative;width:min(460px,80vw);aspect-ratio:1;margin:0 auto}
+  .hero-coin .ring-text{position:absolute;inset:-11%;animation:spin 70s linear infinite}
+  .hero-coin .ring-text text{font-family:Jost,sans-serif;font-size:10.5px;letter-spacing:.32em;fill:var(--bronze);text-transform:uppercase}
+  .hero-coin .disc{position:absolute;inset:0;border-radius:50%;overflow:hidden;
+    box-shadow:0 40px 90px rgba(0,0,0,.75),0 0 0 1px rgba(195,154,92,.35),0 0 90px rgba(195,154,92,.14)}
+  .hero-coin .disc img{width:100%;height:100%;object-fit:cover}
+  .hero-coin figcaption{position:absolute;left:0;right:0;bottom:-76px;text-align:center;
+    font-family:Jost,sans-serif;font-size:10px;letter-spacing:.3em;text-transform:uppercase;color:var(--faint)}
+  @keyframes spin{to{transform:rotate(360deg)}}
+  .scroll-cue{position:absolute;left:50%;bottom:34px;transform:translateX(-50%);z-index:3;
+    font-family:Jost,sans-serif;font-size:10px;letter-spacing:.34em;text-transform:uppercase;color:var(--faint);
+    text-decoration:none;padding:10px}
+  .scroll-cue::after{content:"";display:block;width:1px;height:38px;margin:10px auto 0;
+    background:linear-gradient(var(--bronze),transparent)}
+
+  /* ---------- sections ---------- */
+  section{padding:clamp(80px,11vw,140px) 0}
+  .sec-head{display:flex;align-items:flex-end;justify-content:space-between;gap:30px;flex-wrap:wrap;margin-bottom:20px}
+  h2{font-family:Cinzel,serif;font-weight:500;font-size:clamp(34px,5vw,56px);letter-spacing:.1em;margin:14px 0 0;line-height:1.08}
+  .sec-intro{max-width:38em;color:#c9bda2;font-size:20px;margin:0}
+  .sec-intro em{color:var(--bronze2)}
+
+  /* filters */
+  .filters{display:flex;gap:10px;flex-wrap:wrap;margin:44px 0 54px}
+  .filters button{background:transparent;border:1px solid var(--line-soft);color:var(--muted);
+    font-family:Jost,sans-serif;font-size:11px;letter-spacing:.24em;text-transform:uppercase;
+    padding:10px 20px;border-radius:999px;transition:all .3s}
+  .filters button:hover{border-color:var(--line);color:var(--ink)}
+  .filters button[aria-pressed="true"]{background:var(--bronze);border-color:var(--bronze);color:#171208}
+
+  /* ---------- gallery ---------- */
+  .gallery{display:grid;grid-template-columns:repeat(2,1fr);gap:clamp(28px,4vw,56px)}
+  .coin{background:linear-gradient(180deg,var(--panel),#100e0b);border:1px solid var(--line-soft);
+    padding:clamp(22px,3vw,38px);position:relative;transition:border-color .4s,opacity .5s,transform .5s}
+  .coin:hover{border-color:var(--line)}
+  .coin.hidden{display:none}
+  .coin.flash{border-color:var(--bronze);box-shadow:0 0 0 1px var(--bronze),0 24px 60px rgba(0,0,0,.5)}
+  .coin-top{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:22px}
+  .coin-no{font-family:Cinzel,serif;font-size:14px;letter-spacing:.3em;color:var(--bronze)}
+  .coin-era{font-family:Jost,sans-serif;font-size:10px;letter-spacing:.28em;text-transform:uppercase;color:var(--faint);text-align:right}
+  .flip{position:relative;aspect-ratio:1;perspective:1400px;background:none;border:0;padding:0;width:100%;display:block}
+  .flip-inner{position:absolute;inset:0;transform-style:preserve-3d;transition:transform .9s cubic-bezier(.4,.1,.2,1)}
+  .flip.flipped .flip-inner{transform:rotateY(180deg)}
+  .face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;overflow:hidden;background:#000}
+  .face img{width:100%;height:100%;object-fit:cover}
+  .face.back{transform:rotateY(180deg)}
+  .face .side-tag{position:absolute;left:14px;bottom:14px;background:rgba(10,9,7,.72);backdrop-filter:blur(4px);
+    font-family:Jost,sans-serif;font-size:10px;letter-spacing:.28em;text-transform:uppercase;color:var(--bronze2);
+    padding:7px 12px;border:1px solid var(--line)}
+  .flip.single{aspect-ratio:4/5}
+  .flip.single .face{background:radial-gradient(120% 100% at 50% 38%,#1a1611,#0c0a08 78%)}
+  .flip.single .face img{object-fit:contain}
+  .coin h3{font-family:Cinzel,serif;font-weight:500;font-size:clamp(23px,2.6vw,30px);letter-spacing:.05em;margin:26px 0 4px}
+  .coin .dates{font-style:italic;color:var(--bronze);font-size:18px;margin:0 0 12px}
+  .coin p.desc{color:#c4b797;margin:0;font-size:18.5px}
+  .coin-meta{display:flex;justify-content:space-between;align-items:center;gap:16px;
+    border-top:1px solid var(--line-soft);margin-top:24px;padding-top:18px;flex-wrap:wrap}
+  .coin-meta .mat{font-family:Jost,sans-serif;font-size:10px;letter-spacing:.24em;text-transform:uppercase;color:var(--faint)}
+  .coin-actions{display:flex;gap:10px}
+  .coin-actions button{background:transparent;border:1px solid var(--line);color:var(--bronze2);
+    font-family:Jost,sans-serif;font-size:10px;letter-spacing:.24em;text-transform:uppercase;padding:10px 18px;transition:all .3s}
+  .coin-actions button:hover{background:var(--bronze);color:#171208}
+
+  /* ---------- timeline ---------- */
+  .timeline-sec{background:var(--bg2);border-top:1px solid var(--line-soft);border-bottom:1px solid var(--line-soft)}
+  .tl{margin-top:60px;position:relative}
+  .tl::before{content:"";position:absolute;left:118px;top:6px;bottom:6px;width:1px;
+    background:linear-gradient(180deg,transparent,var(--line) 8%,var(--line) 92%,transparent)}
+  .tl-item{display:grid;grid-template-columns:118px 1fr;gap:0;position:relative;padding:20px 0;width:100%;
+    background:none;border:0;text-align:left;color:inherit;align-items:baseline}
+  .tl-year{font-family:Cinzel,serif;font-size:15px;letter-spacing:.08em;color:var(--bronze2);padding-right:34px;text-align:right}
+  .tl-body{padding-left:44px;position:relative}
+  .tl-body::before{content:"";position:absolute;left:-5px;top:12px;width:9px;height:9px;border-radius:50%;
+    background:var(--bg2);border:1px solid var(--bronze);transition:background .3s}
+  .tl-item:hover .tl-body::before{background:var(--bronze)}
+  .tl-body b{font-family:Cinzel,serif;font-weight:500;font-size:21px;letter-spacing:.05em;display:block}
+  .tl-body span{color:var(--muted);font-style:italic;font-size:17.5px}
+
+  /* ---------- art interlude ---------- */
+  .art{padding:0;position:relative}
+  .art figure{margin:0;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);align-items:stretch}
+  .art img{width:100%;height:min(94svh,900px);object-fit:cover;object-position:center 44%}
+  .art figcaption{display:flex;flex-direction:column;justify-content:center;
+    padding:clamp(36px,6vw,84px);background:linear-gradient(180deg,#100e0b,var(--bg2));
+    border-left:1px solid var(--line-soft)}
+  .art figcaption .label{margin:0 0 26px}
+  .art blockquote{margin:0;font-size:clamp(30px,5vw,58px);line-height:1.15;font-weight:500;max-width:14em}
+  .art blockquote em{color:var(--bronze2)}
+  .art figcaption p{color:#d8ccb2;max-width:36em;margin:18px 0 0;font-size:19px}
+
+  /* ---------- about ---------- */
+  .about-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(36px,6vw,90px);align-items:start}
+  .about-mark{font-family:"Noto Serif SC",serif;font-size:clamp(56px,8vw,96px);letter-spacing:.18em;
+    color:var(--ink);line-height:1.25;margin:0}
+  .about-mark small{display:block;font-family:Cinzel,serif;font-size:15px;letter-spacing:.5em;color:var(--bronze);margin-top:22px}
+  .about-copy p{color:#c9bda2;font-size:20px;margin:0 0 20px}
+  .about-copy p strong{color:var(--ink);font-weight:600}
+  .credentials{list-style:none;margin:34px 0 0;padding:0;border-top:1px solid var(--line-soft)}
+  .credentials li{display:flex;justify-content:space-between;gap:24px;padding:16px 0;border-bottom:1px solid var(--line-soft);flex-wrap:wrap}
+  .credentials .k{font-family:Jost,sans-serif;font-size:10px;letter-spacing:.26em;text-transform:uppercase;color:var(--faint);padding-top:6px}
+  .credentials .v{font-size:19px;color:var(--ink);text-align:right}
+
+  /* ---------- douyin follow plaque ---------- */
+  .follow-card{margin-top:56px;max-width:320px;border:1px solid var(--line);
+    background:linear-gradient(180deg,var(--panel),#100e0b);
+    padding:34px 30px 30px;text-align:center;position:relative}
+  .follow-card::before{content:"";position:absolute;inset:7px;border:1px solid var(--line-soft);pointer-events:none}
+  .follow-card .label{display:block;margin-bottom:22px}
+  .follow-card img{width:196px;height:196px;margin:0 auto;
+    filter:drop-shadow(0 18px 34px rgba(0,0,0,.65))}
+  .follow-name{font-family:"Noto Serif SC",serif;font-weight:600;font-size:24px;
+    letter-spacing:.34em;text-indent:.34em;color:var(--ink);margin:24px 0 6px}
+  .follow-hint{font-style:italic;color:var(--muted);font-size:17px;margin:0 0 20px}
+  .follow-id{display:inline-flex;align-items:center;gap:12px;background:transparent;
+    border:1px solid var(--line);color:var(--bronze2);padding:10px 18px;
+    font-family:Jost,sans-serif;font-size:11px;letter-spacing:.22em;text-transform:uppercase;
+    transition:all .3s;position:relative;z-index:1}
+  .follow-id:hover{background:var(--bronze);color:#171208}
+  .follow-id b{font-weight:500;letter-spacing:.12em;text-transform:none;font-size:13px}
+
+  footer{border-top:1px solid var(--line-soft);padding:56px 0 calc(56px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));text-align:center}
+  footer .f-brand{font-family:"Noto Serif SC",serif;letter-spacing:.5em;color:var(--bronze2);font-size:17px;margin:0 0 12px}
+  footer .f-name{font-family:Cinzel,serif;letter-spacing:.44em;font-size:14px;margin:0 0 18px}
+  footer p{color:var(--faint);font-style:italic;margin:0;font-size:17px}
+
+  /* ---------- lightbox ---------- */
+  .lightbox{position:fixed;inset:0;z-index:60;background:rgba(6,5,4,.94);backdrop-filter:blur(8px);
+    display:none;align-items:center;justify-content:center;padding:22px}
+  .lightbox.open{display:flex}
+  .lb-card{max-width:920px;width:100%;max-height:92svh;overflow:auto;background:var(--panel);
+    border:1px solid var(--line);padding:clamp(22px,4vw,44px);position:relative}
+  .lb-close{position:absolute;top:12px;right:12px;width:44px;height:44px;border-radius:50%;
+    background:transparent;border:1px solid var(--line);color:var(--ink);font-size:18px;line-height:1}
+  .lb-close:hover{background:var(--bronze);color:#171208}
+  .lb-sides{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin:22px 0}
+  .lb-sides figure{margin:0}
+  .lb-sides img{width:100%;aspect-ratio:1;object-fit:cover}
+  .lb-sides figcaption{font-family:Jost,sans-serif;font-size:10px;letter-spacing:.28em;text-transform:uppercase;
+    color:var(--faint);text-align:center;margin-top:10px}
+  .lb-sides.single{grid-template-columns:1fr;max-width:540px;margin-left:auto;margin-right:auto}
+  .lb-sides.single img{aspect-ratio:auto;max-height:68svh;object-fit:contain;background:#0c0a08}
+  .lb-card h3{font-family:Cinzel,serif;font-weight:500;font-size:30px;letter-spacing:.05em;margin:6px 0 2px}
+  .lb-card .dates{font-style:italic;color:var(--bronze);margin:0 0 14px}
+  .lb-card p.desc{color:#c9bda2;margin:0;font-size:19px}
+
+  .reveal{transform:translateY(18px);transition:transform .9s ease}
+  .reveal.in{transform:none}
+
+  @media (max-width:860px){
+    nav .wrap{gap:20px}
+    nav a{font-size:10px;letter-spacing:.2em;white-space:nowrap}
+    .hero-sub{letter-spacing:.26em;line-height:2}
+    .hero-grid{grid-template-columns:1fr;padding-top:96px;text-align:left}
+    .hero-coin{width:min(340px,76vw);margin-top:16px}
+    .gallery{grid-template-columns:1fr}
+    .art figure{grid-template-columns:1fr}
+    .art img{height:min(78svh,640px);object-position:center 42%}
+    .art figcaption{border-left:0;border-top:1px solid var(--line-soft)}
+    .about-grid{grid-template-columns:1fr}
+    .tl::before{left:86px}
+    .tl-item{grid-template-columns:86px 1fr}
+    .tl-year{font-size:13px;padding-right:24px}
+    .tl-body{padding-left:34px}
+    .scroll-cue{display:none}
+    .hero::after{inset:10px}
+  }
+  @media (prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto}
+    .hero-coin .ring-text{animation:none}
+    .reveal{transform:none;transition:none}
+    .flip-inner{transition:none}
+  }
+</style>
+</head>
+<body>
+
+<nav aria-label="Page">
+  <div class="wrap">
+    <a href="#collection">Collection</a>
+    <a href="#timeline">Timeline</a>
+    <a href="#about">The Collector</a>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <h1>Qingmo<br>Collection</h1>
+      <p class="brand-cn">清墨泉藏</p>
+      <div class="hero-rule"></div>
+      <p class="hero-sub">By Jiaao · Ancient Chinese Coins</p>
+      <p class="hero-lede">Thirteen pieces, two thousand years. From the first unified
+        currency of Qin to the silver dollar of the Republic — with
+        Japan's first official coinage and Qing charms among them — each piece
+        kept, studied, and held up to the light.</p>
+      <div class="hero-stats">
+        <div><b>13</b><span>Selected pieces</span></div>
+        <div><b>2,100+</b><span>Years spanned</span></div>
+        <div><b>8</b><span>Dynasties &amp; eras</span></div>
+      </div>
+    </div>
+    <figure class="hero-coin">
+      <svg class="ring-text" viewBox="0 0 200 200" aria-hidden="true">
+        <defs><path id="ring" d="M100,100 m-88,0 a88,88 0 1,1 176,0 a88,88 0 1,1 -176,0"/></defs>
+        <text><textPath href="#ring">Qingmo Collection · Jiaao · Ancient Chinese Coins · </textPath></text>
+      </svg>
+      <div class="disc"><img src="assets/img-01.jpg" alt="Yongle Tongbao coin filling the frame edge to edge, golden rim and raised characters around a square hole"></div>
+      <figcaption>Yongle Tongbao · Ming Dynasty</figcaption>
+    </figure>
+  </div>
+  <a class="scroll-cue" href="#collection">Enter</a>
+</header>
+
+<main>
+<section id="collection">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div>
+        <p class="label">The Collection</p>
+        <h2>Coins of<br>Empire &amp; Republic</h2>
+      </div>
+      <p class="sec-intro">Every piece here passed through ordinary hands — markets,
+        tax offices, temple fairs. <em>Tap a coin to turn it over</em> where both sides
+        were photographed; the rest are shown exactly as they were taken, in hand
+        and in light.</p>
+    </div>
+
+    <div class="filters" role="group" aria-label="Filter by era">
+      <button type="button" data-filter="all" aria-pressed="true">All Pieces</button>
+      <button type="button" data-filter="early" aria-pressed="false">Qin &amp; Han</button>
+      <button type="button" data-filter="tang-song" aria-pressed="false">Tang &amp; Song</button>
+      <button type="button" data-filter="ming-qing" aria-pressed="false">Ming &amp; Qing</button>
+      <button type="button" data-filter="charms" aria-pressed="false">Charms</button>
+      <button type="button" data-filter="republic" aria-pressed="false">Republic</button>
+    </div>
+
+    <div class="gallery" id="gallery"></div>
+  </div>
+</section>
+
+<section class="timeline-sec" id="timeline">
+  <div class="wrap">
+    <div class="reveal">
+      <p class="label">Chronology</p>
+      <h2>Two Millennia,<br>One Square Hole</h2>
+    </div>
+    <div class="tl" id="timelineList"></div>
+  </div>
+</section>
+
+<section class="art">
+  <figure>
+    <img src="assets/img-02.jpg" alt="An ancient cash coin resting on a 50,000-won banknote in warm afternoon light and leaf shadow">
+    <figcaption>
+      <p class="label">From the Collection</p>
+      <blockquote>“Let money never<br><em>measure worth.</em>”</blockquote>
+      <p>An old cash coin resting on a modern banknote, leaf-shadow falling across
+        both. The note will be spent and forgotten; the coin has already outlived
+        every hand that ever held it — and light still finds its way through the
+        square hole.</p>
+    </figcaption>
+  </figure>
+</section>
+
+<section id="about">
+  <div class="wrap about-grid">
+    <div class="reveal">
+      <p class="label">The Collector</p>
+      <p class="about-mark">清墨泉藏<small>J I A A O</small></p>
+      <div class="follow-card">
+        <span class="label">Follow on Douyin</span>
+        <img src="assets/img-03.png" alt="Douyin QR code for Qing Mo Guan Shi, with an ancient coin at its centre" width="760" height="760" loading="lazy">
+        <p class="follow-name">清墨观史</p>
+        <p class="follow-hint">Scan with Douyin to watch the coin films, or search the ID below.</p>
+        <button type="button" class="follow-id" id="copyDouyinId">
+          <span id="copyDouyinLabel">Copy ID</span><b>qhdx089574</b>
+        </button>
+      </div>
+    </div>
+    <div class="about-copy reveal">
+      <p><strong>JIAAO</strong> collects and trades ancient Chinese coins — Qing, Song,
+        Tang and Han above all — and shares their history through short films
+        under the name <strong>Qing Mo Guan Shi</strong>.</p>
+      <p>For him a coin is never only metal. It is calligraphy you can hold,
+        an economy you can weigh in your palm, and a small, durable witness
+        that outlasts the dynasty that cast it. Pieces from his hands have
+        entered museum collections, where they will be kept for good.</p>
+      <ul class="credentials">
+        <li><span class="k">Membership</span><span class="v">China Collectors Association</span></li>
+        <li><span class="k">Donations</span><span class="v">Shangqiu Museum · Nanjing China Modern History Museum</span></li>
+        <li><span class="k">Films &amp; Stories</span><span class="v">Qing Mo Guan Shi, on Douyin</span></li>
+        <li><span class="k">Focus</span><span class="v">Han · Tang · Song · Qing coinage</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <p class="f-brand">清墨泉藏</p>
+  <p class="f-name">JIAAO</p>
+  <p>Ancient coins, kept with care.</p>
+</footer>
+
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-labelledby="lbTitle">
+  <div class="lb-card">
+    <button class="lb-close" id="lbClose" type="button" aria-label="Close">✕</button>
+    <p class="label" id="lbEra"></p>
+    <h3 id="lbTitle"></h3>
+    <p class="dates" id="lbDates"></p>
+    <div class="lb-sides" id="lbSides">
+      <figure><img id="lbFront" alt=""><figcaption id="lbFrontCap">Obverse</figcaption></figure>
+      <figure id="lbBackFig"><img id="lbBack" alt=""><figcaption>Reverse</figcaption></figure>
+    </div>
+    <p class="desc" id="lbDesc"></p>
+  </div>
+</div>
+
+<script>
+var COINS = [
+  { id:"banliang", era:"early", dynasty:"Qin Dynasty", name:"Ban Liang",
+    dates:"After 221 BC · the first unified coinage",
+    front:"assets/img-04.jpg", back:"assets/img-05.jpg",
+    altF:"Qin Ban Liang coin with vivid blue-green patina", altB:"Reverse of the Ban Liang coin",
+    mat:"Bronze · Qin standard issue",
+    desc:"When Qin Shi Huang unified China, he unified its money. The round coin with a square hole — heaven above, earth below — became the template for Chinese coinage for the next two thousand years. This standard Ban Liang carries a striking blue-green patina.",
+    year:"221 BC", tl:"Qin unifies the currency of China" },
+  { id:"wuzhu", era:"early", dynasty:"Western Han", name:"Wu Zhu",
+    dates:"From 118 BC · cast under Emperor Wu",
+    front:"assets/img-06.jpg", back:"assets/img-07.jpg",
+    altF:"Han dynasty Wu Zhu coin held between fingers", altB:"Reverse of the Wu Zhu coin",
+    mat:"Bronze · Seal script",
+    desc:"Two seal-script characters flank the square hole: Wu Zhu — 'five zhu', zhu being a unit of weight. Introduced by Emperor Wu of Han, it remained China's standard coin for some seven centuries — one of the longest-lived coin types in world history.",
+    year:"118 BC", tl:"Emperor Wu casts the Wu Zhu" },
+  { id:"kaiyuan", era:"tang-song", dynasty:"Tang Dynasty", name:"Kaiyuan Tongbao",
+    dates:"First cast in 621",
+    front:"assets/img-08.jpg", back:"assets/img-09.jpg",
+    altF:"Tang dynasty Kaiyuan Tongbao coin with green patina", altB:"Reverse of the Kaiyuan Tongbao coin",
+    mat:"Bronze · Calligraphy of Ouyang Xun",
+    desc:"The Tang set aside weight inscriptions: Kaiyuan, 'inaugurating a new era', joined to Tongbao, 'circulating treasure' — and the formula for the next thousand years was born. Its calligraphy is attributed to the great Ouyang Xun, and the design became the model for coinage across East Asia.",
+    year:"621", tl:"Tang sets the Tongbao standard" },
+  { id:"wado", era:"tang-song", dynasty:"Japan · Wadō Era", name:"Wadō Kaichin",
+    dates:"First cast in 708 · Nara-period Japan",
+    front:"assets/img-10.jpg", back:null, side:"Obverse · As photographed",
+    altF:"Wadō Kaichin coin on a display stand against a deep blue background", altB:"",
+    mat:"Bronze · Japan",
+    desc:"Japan learned coinage from Tang China, and this is where it begins: cast from 708, in the Wadō era, on the model of the Kaiyuan Tongbao above. The characters read Wadō Kaichin — 'Japanese copper, opening treasure'. Shown here on its display stand, exactly as photographed.",
+    year:"708", tl:"Japan casts in the Tang manner" },
+  { id:"chongning", era:"tang-song", dynasty:"Northern Song", name:"Chongning Tongbao",
+    dates:"1102–1106 · 10-cash piece",
+    front:"assets/img-11.jpg", back:"assets/img-12.jpg",
+    altF:"Northern Song Chongning Tongbao coin in slender gold script", altB:"Reverse of the Chongning Tongbao coin",
+    mat:"Bronze · Slender Gold script",
+    desc:"Cast in the Chongning era in the Slender Gold script associated with Emperor Huizong himself — an artist on the throne. Among all Chinese coins, few carry calligraphy this admired; the characters seem cut by a brush, not a mould.",
+    year:"1102", tl:"Huizong's Slender Gold script on bronze" },
+  { id:"hongwu", era:"ming-qing", dynasty:"Ming Dynasty", name:"Hongwu Tongbao",
+    dates:"From 1368 · reverse bears the Fu mint mark",
+    front:"assets/img-13.jpg", back:"assets/img-14.jpg",
+    altF:"Ming dynasty Hongwu Tongbao coin", altB:"Reverse of the Hongwu Tongbao with Fu mint mark",
+    mat:"Bronze · Fuzhou mint",
+    desc:"The first coinage of the Ming, cast under the Hongwu Emperor as a new dynasty asserted itself. The single character on the reverse is the mint mark of Fuzhou — a quiet signature of where this piece entered the world.",
+    year:"1368", tl:"A new dynasty casts its first coins" },
+  { id:"kangxi", era:"ming-qing", dynasty:"Qing Dynasty", name:"Kangxi Tongbao",
+    dates:"1662–1722 · reverse shown",
+    front:"assets/img-15.jpg", back:null, side:"Reverse · Manchu &amp; 东",
+    altF:"Reverse of a Kangxi Tongbao in its collector's card, Manchu mint mark and the Dong character beside the square hole", altB:"",
+    mat:"Brass · Shandong mint reverse",
+    desc:"The reverse of a Kangxi Tongbao, as it sits in its collector's card. Left of the square hole is the mint mark in Manchu; right is the Chinese character Dong (东), for the Shandong mint — a signature a collector reads at a glance.",
+    year:"1662", tl:"Kangxi cash, signed by its mint" },
+  { id:"yongzheng", era:"ming-qing", dynasty:"Qing Dynasty", name:"Yongzheng Tongbao",
+    dates:"1723–1735",
+    front:"assets/img-16.jpg", back:"assets/img-17.jpg",
+    altF:"Qing dynasty Yongzheng Tongbao brass coin", altB:"Reverse of the Yongzheng Tongbao with Manchu mint mark",
+    mat:"Brass · Manchu mint mark",
+    desc:"A brass cash coin of the Yongzheng reign — thirteen years only, which makes his coinage scarcer than that of the long reigns before and after. The reverse carries the mint mark in Manchu script, facing the Chinese reign title on the obverse — the empire signing in both its languages.",
+    year:"1723", tl:"A short reign, a scarcer coin" },
+  { id:"jiaqing", era:"ming-qing", dynasty:"Qing Dynasty", name:"Jiaqing Tongbao",
+    dates:"1796–1820 · Jiaqing reign",
+    front:"assets/img-18.jpg", back:null, side:"Obverse · As photographed",
+    altF:"Jiaqing Tongbao coin resting on a 50,000-won banknote in leaf shadow", altB:"",
+    mat:"Brass · Cash coin",
+    desc:"Cash coinage of the Jiaqing reign, photographed resting on a modern 50,000-won banknote in falling leaf-shadow — the same meeting of old coin and new money explored further down this page.",
+    year:"1796", tl:"The Jiaqing reign begins" },
+  { id:"jinyu", era:"charms", dynasty:"Qing Dynasty · Charm", name:"Jinyu Mantang Charm",
+    dates:"Qing Dynasty · a charm, not currency",
+    front:"assets/img-19.jpg", back:null, side:"Pictorial Side · 鹤鹿同春",
+    altF:"Qing Jinyu Mantang pictorial charm with crane and deer, mounted in an inscribed collector's card held in hand", altB:"",
+    mat:"Bronze · Pictorial charm",
+    desc:"A Qing pictorial charm — huaqian, 'flower money' — never meant to be spent. This side carries the crane and deer of Helu Tongchun (鹤鹿同春), longevity and good fortune sharing one spring; the other side bears the wish Jinyu Mantang, 'gold and jade fill the hall'. It sits in its inscribed collector's card, seals and all.",
+    year:"", tl:null },
+  { id:"taiji", era:"charms", dynasty:"Charm Pendant", name:"Taiji Five-Sword Pendant",
+    dates:"Undated · folk protective charm",
+    front:"assets/img-20.jpg", back:null, side:"Pendant · As photographed",
+    altF:"Taiji five-sword charm pendant held in hand, five small swords hanging from a trigram disc on a cord", altB:"",
+    mat:"Brass · Five-sword pendant",
+    desc:"A protective charm pendant: the taiji at its centre, the eight trigrams around it, and five small swords hanging below to cut away bad luck. Pieces like this were worn or hung in the home — money's shape borrowed for blessing rather than buying.",
+    year:"", tl:null },
+  { id:"hubei", era:"ming-qing", dynasty:"Qing Dynasty · Hubei Province", name:"Guangxu Yuanbao, 10 Cash",
+    dates:"From 1902 · machine-struck",
+    front:"assets/img-21.jpg", back:"assets/img-22.jpg",
+    altF:"Hubei province Guangxu Yuanbao 10-cash copper coin", altB:"Dragon reverse of the Hubei 10-cash coin",
+    mat:"Copper · Dragon reverse",
+    desc:"By the last years of Qing, mints had machines. This Hubei 10-cash piece speaks two languages at once — Chinese characters on one side, a coiled dragon and English legend on the other — an empire translating itself into the modern world.",
+    year:"1902", tl:"Machine-struck copper, a dragon in two languages" },
+  { id:"yuan", era:"republic", dynasty:"Republic of China", name:"Yuan Shikai Dollar",
+    dates:"1914 · Year Three of the Republic",
+    front:"assets/img-23.jpg", back:"assets/img-24.jpg",
+    altF:"1914 Yuan Shikai silver dollar, portrait obverse", altB:"Wreath reverse of the Yuan Shikai dollar",
+    mat:"Silver · One yuan",
+    desc:"The square hole is gone. In its place, a president's portrait in profile and a wreath around the words One Yuan. The most recognisable silver dollar of modern China. It closes the cash-coin age with which this collection began.",
+    year:"1914", tl:"The portrait dollar replaces the square hole" }
+];
+
+var gallery = document.getElementById('gallery');
+COINS.forEach(function(c, i){
+  c.no = 'No. ' + ('0' + (i + 1)).slice(-2);
+  var card = document.createElement('article');
+  card.className = 'coin reveal';
+  card.id = 'coin-' + c.id;
+  card.dataset.era = c.era;
+  var media, actions;
+  if(c.back){
+    media = '<button type="button" class="flip" aria-label="Turn over the ' + c.name + ' to see its reverse">' +
+      '<span class="flip-inner">' +
+        '<span class="face front"><img src="' + c.front + '" alt="' + c.altF + '" loading="lazy">' +
+        '<span class="side-tag">Obverse · Tap to turn</span></span>' +
+        '<span class="face back"><img src="' + c.back + '" alt="' + c.altB + '" loading="lazy">' +
+        '<span class="side-tag">Reverse</span></span>' +
+      '</span></button>';
+    actions = '<button type="button" data-act="flip">Turn Over</button>' +
+              '<button type="button" data-act="view">View Both Sides</button>';
+  } else {
+    media = '<button type="button" class="flip single" aria-label="View the ' + c.name + ' photograph large">' +
+      '<span class="face front"><img src="' + c.front + '" alt="' + c.altF + '" loading="lazy">' +
+      '<span class="side-tag">' + c.side + '</span></span></button>';
+    actions = '<button type="button" data-act="view">View Large</button>';
+  }
+  card.innerHTML =
+    '<div class="coin-top"><span class="coin-no">' + c.no + '</span>' +
+    '<span class="coin-era">' + c.dynasty + '</span></div>' + media +
+    '<h3>' + c.name + '</h3><p class="dates">' + c.dates + '</p>' +
+    '<p class="desc">' + c.desc + '</p>' +
+    '<div class="coin-meta"><span class="mat">' + c.mat + '</span>' +
+    '<span class="coin-actions">' + actions + '</span></div>';
+  if(c.back){
+    var flipBtn = card.querySelector('.flip');
+    function toggle(){ flipBtn.classList.toggle('flipped'); }
+    flipBtn.addEventListener('click', toggle);
+    card.querySelector('[data-act="flip"]').addEventListener('click', toggle);
+  } else {
+    card.querySelector('.flip').addEventListener('click', function(){ openLightbox(c); });
+  }
+  card.querySelector('[data-act="view"]').addEventListener('click', function(){ openLightbox(c); });
+  gallery.appendChild(card);
+});
+
+/* filters */
+document.querySelectorAll('.filters button').forEach(function(btn){
+  btn.addEventListener('click', function(){
+    document.querySelectorAll('.filters button').forEach(function(b){ b.setAttribute('aria-pressed','false'); });
+    btn.setAttribute('aria-pressed','true');
+    var f = btn.dataset.filter;
+    document.querySelectorAll('.coin').forEach(function(card){
+      card.classList.toggle('hidden', f !== 'all' && card.dataset.era !== f);
+    });
+  });
+});
+
+/* timeline */
+var tl = document.getElementById('timelineList');
+COINS.forEach(function(c){
+  if(!c.tl) return;
+  var item = document.createElement('button');
+  item.type = 'button';
+  item.className = 'tl-item reveal';
+  item.innerHTML = '<span class="tl-year">' + c.year + '</span>' +
+    '<span class="tl-body"><b>' + c.name + '</b><span>' + c.tl + '</span></span>';
+  item.addEventListener('click', function(){
+    document.querySelectorAll('.coin').forEach(function(card){ card.classList.remove('hidden'); });
+    document.querySelectorAll('.filters button').forEach(function(b){
+      b.setAttribute('aria-pressed', b.dataset.filter === 'all' ? 'true' : 'false');
+    });
+    var card = document.getElementById('coin-' + c.id);
+    card.scrollIntoView({behavior:'smooth', block:'center'});
+    card.classList.add('flash');
+    setTimeout(function(){ card.classList.remove('flash'); }, 2200);
+  });
+  tl.appendChild(item);
+});
+
+/* lightbox */
+var lb = document.getElementById('lightbox');
+function openLightbox(c){
+  document.getElementById('lbEra').textContent = c.no + ' · ' + c.dynasty;
+  document.getElementById('lbTitle').textContent = c.name;
+  document.getElementById('lbDates').textContent = c.dates + ' · ' + c.mat;
+  var f = document.getElementById('lbFront'), b = document.getElementById('lbBack');
+  var sides = document.getElementById('lbSides');
+  f.src = c.front; f.alt = c.altF;
+  if(c.back){
+    sides.classList.remove('single');
+    document.getElementById('lbBackFig').style.display = '';
+    document.getElementById('lbFrontCap').textContent = 'Obverse';
+    b.src = c.back; b.alt = c.altB;
+  } else {
+    sides.classList.add('single');
+    document.getElementById('lbBackFig').style.display = 'none';
+    document.getElementById('lbFrontCap').innerHTML = c.side;
+  }
+  document.getElementById('lbDesc').textContent = c.desc;
+  lb.classList.add('open');
+  document.getElementById('lbClose').focus();
+}
+function closeLightbox(){ lb.classList.remove('open'); }
+document.getElementById('lbClose').addEventListener('click', closeLightbox);
+lb.addEventListener('click', function(e){ if(e.target === lb) closeLightbox(); });
+document.addEventListener('keydown', function(e){ if(e.key === 'Escape') closeLightbox(); });
+
+/* copy Douyin ID */
+document.getElementById('copyDouyinId').addEventListener('click', function(){
+  var label = document.getElementById('copyDouyinLabel');
+  function done(){ label.textContent = 'Copied'; setTimeout(function(){ label.textContent = 'Copy ID'; }, 2000); }
+  if(navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText('qhdx089574').then(done, done);
+  } else { done(); }
+});
+
+/* reveal on scroll */
+var io = new IntersectionObserver(function(entries){
+  entries.forEach(function(en){
+    if(en.isIntersecting){ en.target.classList.add('in'); io.unobserve(en.target); }
+  });
+}, {threshold:.12});
+document.querySelectorAll('.reveal').forEach(function(el){ io.observe(el); });
+</script>
+</body>
+</html>
