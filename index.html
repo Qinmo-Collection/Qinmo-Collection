@@ -263,7 +263,7 @@
         <defs><path id="ring" d="M100,100 m-88,0 a88,88 0 1,1 176,0 a88,88 0 1,1 -176,0"/></defs>
         <text><textPath href="#ring">Qingmo Collection · Jiaao · Ancient Chinese Coins · </textPath></text>
       </svg>
-      <div class="disc"><img src="assets/img-01.jpg" alt="Yongle Tongbao coin filling the frame edge to edge, golden rim and raised characters around a square hole"></div>
+      <div class="disc"><img src="img-01.jpg" alt="Yongle Tongbao coin filling the frame edge to edge, golden rim and raised characters around a square hole"></div>
       <figcaption>Yongle Tongbao · Ming Dynasty</figcaption>
     </figure>
   </div>
@@ -309,7 +309,7 @@
 
 <section class="art">
   <figure>
-    <img src="assets/img-02.jpg" alt="An ancient cash coin resting on a 50,000-won banknote in warm afternoon light and leaf shadow">
+    <img src="img-02.jpg" alt="An ancient cash coin resting on a 50,000-won banknote in warm afternoon light and leaf shadow">
     <figcaption>
       <p class="label">From the Collection</p>
       <blockquote>“Let money never<br><em>measure worth.</em>”</blockquote>
@@ -328,7 +328,7 @@
       <p class="about-mark">清墨泉藏<small>J I A A O</small></p>
       <div class="follow-card">
         <span class="label">Follow on Douyin</span>
-        <img src="assets/img-03.png" alt="Douyin QR code for Qing Mo Guan Shi, with an ancient coin at its centre" width="760" height="760" loading="lazy">
+        <img src="img-03.png" alt="Douyin QR code for Qing Mo Guan Shi, with an ancient coin at its centre" width="760" height="760" loading="lazy">
         <p class="follow-name">清墨观史</p>
         <p class="follow-hint">Scan with Douyin to watch the coin films, or search the ID below.</p>
         <button type="button" class="follow-id" id="copyDouyinId">
@@ -379,91 +379,91 @@
 var COINS = [
   { id:"banliang", era:"early", dynasty:"Qin Dynasty", name:"Ban Liang",
     dates:"After 221 BC · the first unified coinage",
-    front:"assets/img-04.jpg", back:"assets/img-05.jpg",
+    front:"img-04.jpg", back:"img-05.jpg",
     altF:"Qin Ban Liang coin with vivid blue-green patina", altB:"Reverse of the Ban Liang coin",
     mat:"Bronze · Qin standard issue",
     desc:"When Qin Shi Huang unified China, he unified its money. The round coin with a square hole — heaven above, earth below — became the template for Chinese coinage for the next two thousand years. This standard Ban Liang carries a striking blue-green patina.",
     year:"221 BC", tl:"Qin unifies the currency of China" },
   { id:"wuzhu", era:"early", dynasty:"Western Han", name:"Wu Zhu",
     dates:"From 118 BC · cast under Emperor Wu",
-    front:"assets/img-06.jpg", back:"assets/img-07.jpg",
+    front:"img-06.jpg", back:"img-07.jpg",
     altF:"Han dynasty Wu Zhu coin held between fingers", altB:"Reverse of the Wu Zhu coin",
     mat:"Bronze · Seal script",
     desc:"Two seal-script characters flank the square hole: Wu Zhu — 'five zhu', zhu being a unit of weight. Introduced by Emperor Wu of Han, it remained China's standard coin for some seven centuries — one of the longest-lived coin types in world history.",
     year:"118 BC", tl:"Emperor Wu casts the Wu Zhu" },
   { id:"kaiyuan", era:"tang-song", dynasty:"Tang Dynasty", name:"Kaiyuan Tongbao",
     dates:"First cast in 621",
-    front:"assets/img-08.jpg", back:"assets/img-09.jpg",
+    front:"img-08.jpg", back:"img-09.jpg",
     altF:"Tang dynasty Kaiyuan Tongbao coin with green patina", altB:"Reverse of the Kaiyuan Tongbao coin",
     mat:"Bronze · Calligraphy of Ouyang Xun",
     desc:"The Tang set aside weight inscriptions: Kaiyuan, 'inaugurating a new era', joined to Tongbao, 'circulating treasure' — and the formula for the next thousand years was born. Its calligraphy is attributed to the great Ouyang Xun, and the design became the model for coinage across East Asia.",
     year:"621", tl:"Tang sets the Tongbao standard" },
   { id:"wado", era:"tang-song", dynasty:"Japan · Wadō Era", name:"Wadō Kaichin",
     dates:"First cast in 708 · Nara-period Japan",
-    front:"assets/img-10.jpg", back:null, side:"Obverse · As photographed",
+    front:"img-10.jpg", back:null, side:"Obverse · As photographed",
     altF:"Wadō Kaichin coin on a display stand against a deep blue background", altB:"",
     mat:"Bronze · Japan",
     desc:"Japan learned coinage from Tang China, and this is where it begins: cast from 708, in the Wadō era, on the model of the Kaiyuan Tongbao above. The characters read Wadō Kaichin — 'Japanese copper, opening treasure'. Shown here on its display stand, exactly as photographed.",
     year:"708", tl:"Japan casts in the Tang manner" },
   { id:"chongning", era:"tang-song", dynasty:"Northern Song", name:"Chongning Tongbao",
     dates:"1102–1106 · 10-cash piece",
-    front:"assets/img-11.jpg", back:"assets/img-12.jpg",
+    front:"img-11.jpg", back:"img-12.jpg",
     altF:"Northern Song Chongning Tongbao coin in slender gold script", altB:"Reverse of the Chongning Tongbao coin",
     mat:"Bronze · Slender Gold script",
     desc:"Cast in the Chongning era in the Slender Gold script associated with Emperor Huizong himself — an artist on the throne. Among all Chinese coins, few carry calligraphy this admired; the characters seem cut by a brush, not a mould.",
     year:"1102", tl:"Huizong's Slender Gold script on bronze" },
   { id:"hongwu", era:"ming-qing", dynasty:"Ming Dynasty", name:"Hongwu Tongbao",
     dates:"From 1368 · reverse bears the Fu mint mark",
-    front:"assets/img-13.jpg", back:"assets/img-14.jpg",
+    front:"img-13.jpg", back:"img-14.jpg",
     altF:"Ming dynasty Hongwu Tongbao coin", altB:"Reverse of the Hongwu Tongbao with Fu mint mark",
     mat:"Bronze · Fuzhou mint",
     desc:"The first coinage of the Ming, cast under the Hongwu Emperor as a new dynasty asserted itself. The single character on the reverse is the mint mark of Fuzhou — a quiet signature of where this piece entered the world.",
     year:"1368", tl:"A new dynasty casts its first coins" },
   { id:"kangxi", era:"ming-qing", dynasty:"Qing Dynasty", name:"Kangxi Tongbao",
     dates:"1662–1722 · reverse shown",
-    front:"assets/img-15.jpg", back:null, side:"Reverse · Manchu &amp; 东",
+    front:"img-15.jpg", back:null, side:"Reverse · Manchu &amp; 东",
     altF:"Reverse of a Kangxi Tongbao in its collector's card, Manchu mint mark and the Dong character beside the square hole", altB:"",
     mat:"Brass · Shandong mint reverse",
     desc:"The reverse of a Kangxi Tongbao, as it sits in its collector's card. Left of the square hole is the mint mark in Manchu; right is the Chinese character Dong (东), for the Shandong mint — a signature a collector reads at a glance.",
     year:"1662", tl:"Kangxi cash, signed by its mint" },
   { id:"yongzheng", era:"ming-qing", dynasty:"Qing Dynasty", name:"Yongzheng Tongbao",
     dates:"1723–1735",
-    front:"assets/img-16.jpg", back:"assets/img-17.jpg",
+    front:"img-16.jpg", back:"img-17.jpg",
     altF:"Qing dynasty Yongzheng Tongbao brass coin", altB:"Reverse of the Yongzheng Tongbao with Manchu mint mark",
     mat:"Brass · Manchu mint mark",
     desc:"A brass cash coin of the Yongzheng reign — thirteen years only, which makes his coinage scarcer than that of the long reigns before and after. The reverse carries the mint mark in Manchu script, facing the Chinese reign title on the obverse — the empire signing in both its languages.",
     year:"1723", tl:"A short reign, a scarcer coin" },
   { id:"jiaqing", era:"ming-qing", dynasty:"Qing Dynasty", name:"Jiaqing Tongbao",
     dates:"1796–1820 · Jiaqing reign",
-    front:"assets/img-18.jpg", back:null, side:"Obverse · As photographed",
+    front:"img-18.jpg", back:null, side:"Obverse · As photographed",
     altF:"Jiaqing Tongbao coin resting on a 50,000-won banknote in leaf shadow", altB:"",
     mat:"Brass · Cash coin",
     desc:"Cash coinage of the Jiaqing reign, photographed resting on a modern 50,000-won banknote in falling leaf-shadow — the same meeting of old coin and new money explored further down this page.",
     year:"1796", tl:"The Jiaqing reign begins" },
   { id:"jinyu", era:"charms", dynasty:"Qing Dynasty · Charm", name:"Jinyu Mantang Charm",
     dates:"Qing Dynasty · a charm, not currency",
-    front:"assets/img-19.jpg", back:null, side:"Pictorial Side · 鹤鹿同春",
+    front:"img-19.jpg", back:null, side:"Pictorial Side · 鹤鹿同春",
     altF:"Qing Jinyu Mantang pictorial charm with crane and deer, mounted in an inscribed collector's card held in hand", altB:"",
     mat:"Bronze · Pictorial charm",
     desc:"A Qing pictorial charm — huaqian, 'flower money' — never meant to be spent. This side carries the crane and deer of Helu Tongchun (鹤鹿同春), longevity and good fortune sharing one spring; the other side bears the wish Jinyu Mantang, 'gold and jade fill the hall'. It sits in its inscribed collector's card, seals and all.",
     year:"", tl:null },
   { id:"taiji", era:"charms", dynasty:"Charm Pendant", name:"Taiji Five-Sword Pendant",
     dates:"Undated · folk protective charm",
-    front:"assets/img-20.jpg", back:null, side:"Pendant · As photographed",
+    front:"img-20.jpg", back:null, side:"Pendant · As photographed",
     altF:"Taiji five-sword charm pendant held in hand, five small swords hanging from a trigram disc on a cord", altB:"",
     mat:"Brass · Five-sword pendant",
     desc:"A protective charm pendant: the taiji at its centre, the eight trigrams around it, and five small swords hanging below to cut away bad luck. Pieces like this were worn or hung in the home — money's shape borrowed for blessing rather than buying.",
     year:"", tl:null },
   { id:"hubei", era:"ming-qing", dynasty:"Qing Dynasty · Hubei Province", name:"Guangxu Yuanbao, 10 Cash",
     dates:"From 1902 · machine-struck",
-    front:"assets/img-21.jpg", back:"assets/img-22.jpg",
+    front:"img-21.jpg", back:"img-22.jpg",
     altF:"Hubei province Guangxu Yuanbao 10-cash copper coin", altB:"Dragon reverse of the Hubei 10-cash coin",
     mat:"Copper · Dragon reverse",
     desc:"By the last years of Qing, mints had machines. This Hubei 10-cash piece speaks two languages at once — Chinese characters on one side, a coiled dragon and English legend on the other — an empire translating itself into the modern world.",
     year:"1902", tl:"Machine-struck copper, a dragon in two languages" },
   { id:"yuan", era:"republic", dynasty:"Republic of China", name:"Yuan Shikai Dollar",
     dates:"1914 · Year Three of the Republic",
-    front:"assets/img-23.jpg", back:"assets/img-24.jpg",
+    front:"img-23.jpg", back:"img-24.jpg",
     altF:"1914 Yuan Shikai silver dollar, portrait obverse", altB:"Wreath reverse of the Yuan Shikai dollar",
     mat:"Silver · One yuan",
     desc:"The square hole is gone. In its place, a president's portrait in profile and a wreath around the words One Yuan. The most recognisable silver dollar of modern China. It closes the cash-coin age with which this collection began.",
